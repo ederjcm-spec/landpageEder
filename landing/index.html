@@ -421,6 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="form-card reveal">
       <h3>Preencha as informações</h3>
       <form id="lead-form">
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="hp_site">Deixe em branco</label><input id="hp_site" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field"><label for="nome">Nome</label><input id="nome" type="text" placeholder="Digite o seu nome" required></div>
         <div class="field"><label for="tel">Telefone</label><input id="tel" type="tel" placeholder="(DDD) 9 9999-9999" required></div>
         <div class="field"><label for="insta">Qual o Instagram da sua clínica?</label><input id="insta" type="text" placeholder="@suaclinica"></div>
@@ -461,7 +462,25 @@ document.getElementById('lead-form').addEventListener('submit', function(e){
   var msg = 'Olá, Eder! Vim pela página do CRM (MetaLead + Máquina Agenda Qualificada) e quero meu diagnóstico gratuito.\n\nNome: ' + nome + '\nTelefone: ' + tel + '\nInstagram da clínica: ' + (insta || 'não informado') + '\nFaturamento médio mensal: ' + fat + (origem ? '\nOrigem: ' + origem : '');
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({event:'lead_form_submit', form_page:'landing-crm', faturamento:fat});
-  window.open('https://wa.me/5531997047088?text=' + encodeURIComponent(msg), '_blank');
+  // 1) guarda o lead (planilha + Trello) e 2) depois leva para o WhatsApp
+  var btn = this.querySelector('button[type=submit]');
+  if (btn.disabled) return;
+  var txtBtn = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  var wa = 'https://wa.me/5531997047088?text=' + encodeURIComponent(msg);
+  var qsL = new URLSearchParams(location.search);
+  var lead = {nome:nome, tel:tel, insta:insta, fat:fat, empresa:document.getElementById('hp_site').value, pagina:location.href, form_page:'landing-crm'};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){ if (qsL.get(k)) lead[k] = qsL.get(k); });
+  var foi = false;
+  function irWhats(){
+    if (foi) return; foi = true;
+    setTimeout(function(){ btn.disabled = false; btn.textContent = txtBtn; }, 2000);
+    location.href = wa;
+  }
+  try {
+    fetch('https://amplamarketingdigital.com.br/leads/maquina.php', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(lead), keepalive:true}).then(irWhats, irWhats);
+  } catch (err) { irWhats(); }
+  setTimeout(irWhats, 3000);
 });
 
 // barra de progresso de leitura
