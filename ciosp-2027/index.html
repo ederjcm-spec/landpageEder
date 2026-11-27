@@ -74,6 +74,7 @@ ul.check li:before{content:"✓";position:absolute;left:4px;color:var(--accent);
 .faq p{margin:10px 0 0}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px}
 @media(max-width:640px){.info{grid-template-columns:1fr}}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px -6px rgba(37,211,102,.55),0 2px 6px rgba(0,0,0,.35);transition:transform .2s}.wa-float:hover{transform:scale(1.07)}.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;animation:waPulse 2.4s ease-out infinite}@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}@media(prefers-reduced-motion:reduce){.wa-float::after{animation:none}}@media(max-width:640px){.wa-float{right:16px;bottom:16px;width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -147,5 +148,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 </main>
 
 <footer><div class="wrap">Máquina Agenda Qualificada · Eder Santos · <a href="/">Página inicial</a> · Guia independente, sem vínculo com a APCD ou com a organização do CIOSP.</div></footer>
+<a href="https://wa.me/5531997047088?text=Ol%C3%A1%2C%20Eder%21%20Vi%20o%20guia%20do%20CIOSP%202027%20e%20quero%20conversar%20sobre%20a%20minha%20cl%C3%ADnica." class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'click_whatsapp',page:'ciosp-2027-maquina'});if(window.fbq)fbq('track','Contact');"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.103 1.523 5.824L.057 23.882l6.253-1.438A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.899 0-3.678-.487-5.23-1.341l-.374-.213-3.873.89.924-3.77-.237-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
 </body>
 </html>
