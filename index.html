@@ -8,6 +8,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KLPS5LG');</script>
 <!-- End Google Tag Manager -->
+<!-- Google Ads: tag do Google (conversão do diagnóstico) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17979431125"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17979431125');</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -610,6 +613,7 @@ document.getElementById('lead-form').addEventListener('submit', function(e){
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({event:'lead_form_submit', form_page:'home', faturamento:fat});
   if (window.fbq) fbq('track', 'Lead', {content_name:'diagnostico-maquina', content_category:fat});
+  if (window.gtag) gtag('event', 'conversion', {send_to: 'AW-17979431125/zOCWCOPfzsIdENWxof1C', transport_type: 'beacon'}); // Google Ads: Diagnóstico Máquina (formulário)
   // 1) guarda o lead (planilha + Trello) e 2) depois leva para o WhatsApp
   var btn = this.querySelector('button[type=submit]');
   if (btn.disabled) return;
