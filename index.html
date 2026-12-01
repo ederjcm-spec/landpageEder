@@ -42,7 +42,7 @@ fbq('track', 'PageView');
 <meta property="og:image:height" content="562">
 <meta property="og:image:alt" content="Eder Santos e a Máquina Agenda Qualificada para clínicas médicas e odontológicas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="images/hero-maquina-agenda-qualificada.jpg" imagesrcset="images/hero-maquina-agenda-qualificada-900.jpg 900w, images/hero-maquina-agenda-qualificada.jpg 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="images/eder-santos-mobile.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -383,6 +383,90 @@ section[id]{scroll-margin-top:74px;}
 footer .eco-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;font-size:0.82rem;}
 footer .eco-links a{color:var(--fg-muted);text-decoration:none;}
 footer .eco-links a:hover{color:var(--accent);}
+
+/* ===== versão clean (teste 01/12/2026) ===== */
+:root{--ink:#0B1A1C;--ink-soft:#44575A;--acc-ink:#08806F;--light:#FFFFFF;--soft:#F1F6F5;}
+.c-wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+.c-narrow{max-width:760px;}
+.c-hero{background:radial-gradient(900px 500px at 80% 30%,rgba(109,245,227,0.10),transparent 60%),var(--bg-deep);overflow:hidden;}
+.c-strip{background:var(--accent);color:#04201C;text-align:center;font-size:0.95rem;padding:10px 16px;}
+.c-hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:end;padding-top:48px;}
+.c-hero-txt{padding-bottom:56px;}
+.c-hero h1{font:600 clamp(2rem,4.4vw,3.2rem)/1.15 var(--font-display);letter-spacing:-0.02em;color:#fff;}
+.c-hero h1 span,.c-h2 span,.c-dark .c-h2 span{color:var(--accent);}
+.c-checks{list-style:none;margin:26px 0 6px;display:flex;flex-direction:column;gap:16px;}
+.c-checks li{display:flex;gap:12px;align-items:flex-start;font-size:1.08rem;font-weight:400;line-height:1.55;color:#D5DADF;}
+.c-checks li b{color:#fff;font-weight:600;}
+.c-checks svg{flex:0 0 26px;width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:2px;}
+.c-hero-img img{width:100%;max-width:440px;display:block;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect;}
+.c-cta{text-align:center;margin-top:34px;}
+.c-hero .c-cta{text-align:left;}
+.c-btn{display:inline-block;background:var(--accent);color:#04201C;font:700 1.08rem var(--font-display);padding:19px 36px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(109,245,227,0.7);transition:transform .2s ease,filter .2s ease;}
+.c-btn:hover{transform:translateY(-2px);filter:brightness(1.05);}
+.c-band{background:var(--accent);color:#04201C;text-align:center;font:400 1.3rem/1.4 var(--font-display);padding:22px 0;}
+.c-band b{font-weight:600;}
+.c-sec{padding:72px 0;}
+.c-light{background:var(--light);color:var(--ink);}
+.c-soft{background:var(--soft);color:var(--ink);}
+.c-dark{background:var(--bg-deep);}
+.c-h2{font:600 clamp(1.8rem,3.6vw,2.5rem)/1.2 var(--font-display);text-align:center;letter-spacing:-0.01em;}
+.c-light .c-h2 span,.c-soft .c-h2 span{color:var(--acc-ink);}
+.c-lead{text-align:center;font-size:1.1rem;line-height:1.6;color:var(--ink-soft);margin:12px auto 0;max-width:620px;}
+.c-benef{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.c-benef>div{background:linear-gradient(160deg,#7AF7E7 0%,#35D3BD 100%);color:#04201C;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 16px 30px -18px rgba(8,128,111,0.55);}
+.c-benef .ck{width:46px;height:46px;border-radius:50%;background:#04201C;display:grid;place-items:center;margin:0 auto 14px;}
+.c-benef .ck svg{width:24px;height:24px;stroke:#6DF5E3;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.c-benef b{display:block;font:600 1.2rem/1.25 var(--font-display);margin-bottom:8px;}
+.c-benef p{font-size:1.04rem;line-height:1.5;}
+.c-time{position:relative;margin-top:44px;}
+.c-time::before{content:'';position:absolute;left:31px;top:20px;bottom:20px;width:3px;background:var(--acc-ink);opacity:.35;border-radius:3px;}
+.c-time .t{position:relative;display:flex;gap:22px;padding-bottom:36px;}
+.c-time .t:last-child{padding-bottom:0;}
+.c-time .ic{flex:0 0 64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--acc-ink);display:grid;place-items:center;position:relative;z-index:1;}
+.c-time .ic svg{width:30px;height:30px;stroke:var(--acc-ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.c-time .num{font:600 0.82rem var(--font-display);letter-spacing:0.12em;text-transform:uppercase;color:var(--acc-ink);margin-top:4px;}
+.c-time h3{font:600 1.4rem/1.25 var(--font-display);margin:4px 0 8px;}
+.c-time p{font-size:1.06rem;line-height:1.6;color:var(--ink-soft);}
+.c-res{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px;}
+.c-res>div{background:var(--soft);border-radius:22px;padding:28px 24px;border:1px solid #DDE8E6;}
+.c-res .who{font:700 0.82rem var(--font-display);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);}
+.c-res .big{font:600 clamp(1.7rem,3.4vw,2.2rem)/1.15 var(--font-display);color:var(--acc-ink);margin:10px 0 4px;letter-spacing:-0.02em;}
+.c-res .tag{font:700 0.95rem var(--font-display);color:var(--ink);margin-bottom:12px;}
+.c-res p{font-size:1.04rem;line-height:1.55;color:var(--ink-soft);}
+.c-onde{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+.c-onde>div{background:#fff;border-radius:22px;padding:28px 22px;border:1px solid #DDE8E6;}
+.c-onde .ic{width:54px;height:54px;border-radius:16px;background:rgba(109,245,227,0.25);display:grid;place-items:center;margin-bottom:16px;}
+.c-onde .ic svg{width:28px;height:28px;stroke:var(--acc-ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.c-onde .k{font:700 0.8rem var(--font-display);letter-spacing:0.1em;text-transform:uppercase;color:var(--acc-ink);}
+.c-onde h3{font:600 1.3rem/1.25 var(--font-display);margin:6px 0 10px;}
+.c-onde p{font-size:1.04rem;line-height:1.55;color:var(--ink-soft);}
+.c-rev{text-align:center;font:600 1.45rem/1.35 var(--font-display);margin-top:40px;}
+.c-rev span{color:var(--acc-ink);border-bottom:3px solid var(--accent);}
+.c-about{background:var(--bg-deep);overflow:hidden;padding-bottom:0;}
+.c-about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:30px;align-items:end;}
+.c-about-grid>div:first-child{padding-bottom:64px;}
+.c-name{font:600 clamp(2.6rem,6vw,4rem)/1 var(--font-display);color:var(--accent);letter-spacing:-0.02em;margin-bottom:22px;}
+.c-about p{font-size:1.08rem;line-height:1.65;color:#D5DADF;margin-bottom:14px;}
+.c-about p b{color:#fff;font-weight:600;}
+.c-about-img img{width:100%;max-width:420px;display:block;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect;}
+.c-dark .ml-block{margin-top:0;}
+@media(max-width:760px){
+  .c-hero-grid,.c-about-grid{grid-template-columns:1fr;gap:0;padding-top:30px;}
+  .c-hero-txt{padding-bottom:10px;}
+  .c-hero .c-cta{text-align:center;}
+  .c-hero-img img{max-width:340px;}
+  .c-btn{display:block;padding:19px 20px;}
+  .c-band{font-size:1.15rem;padding:20px 0;}
+  .c-sec{padding:52px 0;}
+  .c-benef,.c-res,.c-onde{grid-template-columns:1fr;gap:14px;}
+  .c-time::before{left:25px;}
+  .c-time .t{gap:16px;}
+  .c-time .ic{flex-basis:52px;height:52px;}
+  .c-time .ic svg{width:24px;height:24px;}
+  .c-time h3{font-size:1.25rem;}
+  .c-about-grid>div:first-child{padding-bottom:20px;}
+  .c-about-img img{max-width:320px;}
+}
 </style>
 </head>
 <body>
@@ -406,52 +490,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1 class="sr-only">A Máquina Agenda Qualificada que tira sua clínica da dependência de indicação — Eder Santos, especialista em crescimento de clínicas médicas e odontológicas</h1>
-    <div class="hero-banner-wrap reveal">
-      <div class="hero-banner full-bleed">
-        <img src="images/hero-maquina-agenda-qualificada.jpg" srcset="images/hero-maquina-agenda-qualificada-900.jpg 900w, images/hero-maquina-agenda-qualificada.jpg 1600w" sizes="100vw" width="1600" height="749" fetchpriority="high" decoding="async" alt="A Máquina Agenda Qualificada — Eder Santos, especialista em marketing médico e odontológico. Dr. Roberto Menezes saiu de R$65 mil pra R$250 mil por mês em 3 meses com a metodologia.">
-        <a class="hero-hit hero-hit-primary" href="#cta" aria-label="Quero meu diagnóstico gratuito"></a>
-        <a class="hero-hit hero-hit-ghost" href="#diagnostico" aria-label="Ver como funciona"></a>
-      </div>
-      <div class="hero-mobile-cta">
-        <a class="btn btn-primary btn-pulse" href="#cta">Quero meu diagnóstico gratuito</a>
-        <a class="btn btn-ghost" href="#diagnostico">Ver como funciona</a>
-      </div>
+<section class="c-hero">
+  <div class="c-strip"><b>Atenção:</b> exclusivo para médicos e dentistas donos de clínica.</div>
+  <div class="c-wrap c-hero-grid">
+    <div class="c-hero-txt">
+      <h1>Descubra como ter a sua agenda cheia de <span>paciente particular</span>, sem depender de indicação, nos próximos <span>90 dias</span></h1>
+      <ul class="c-checks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Descubra como gerar oportunidades qualificadas diariamente por meio da <b>Máquina Agenda Qualificada</b>, onde estruturamos o caminho inteiro: do primeiro anúncio até o paciente sentado na sua cadeira.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O segredo para criar processos de vendas alinhados à estratégia das campanhas, aplicado em <b>mais de 100 clínicas</b> pelo Brasil, 100% focado em medicina e odontologia.</span></li>
+      </ul>
+      <div class="c-cta"><a class="c-btn" href="#cta">Quero meu diagnóstico gratuito</a></div>
     </div>
+    <div class="c-hero-img"><img src="images/eder-santos-mobile.jpg" width="480" height="749" alt="Eder Santos, especialista em crescimento de clínicas médicas e odontológicas" fetchpriority="high"></div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">O que muda na prática</span>
-      <h2>Com a Máquina Agenda Qualificada, sua clínica passa a:</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="image-block full-bleed fade glow sheen reveal">
-      <img src="images/beneficios-maquina.jpg" width="1600" height="631" loading="lazy" decoding="async" alt="Com a Máquina Agenda Qualificada, sua clínica passa a: gerar demanda qualificada de paciente particular; ter consistência e previsibilidade de agenda; atrair paciente de maior ticket; ter alto valor percebido; ter processo comercial estruturado; construir sua autoridade e reputação na cidade ou região.">
-    </div>
+<div class="c-band"><div class="c-wrap">Com a <b>Máquina Agenda Qualificada</b>, a sua clínica passa a ter:</div></div>
+
+<section class="c-sec c-light">
+  <div class="c-wrap">
+    <div class="c-benef"><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Paciente particular chegando toda semana</b><p>Demanda qualificada que não depende de alguém lembrar de indicar.</p></div><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Agenda que você consegue prever</b><p>Você sabe quantos pacientes novos entram no mês e planeja a clínica.</p></div><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tratamentos de maior valor</b><p>Chega quem procura o que você faz de melhor, não só consulta e limpeza.</p></div><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Paciente que entende o seu valor</b><p>Menos pedido de desconto e menos comparação de preço.</p></div><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Comercial que fecha</b><p>Recepção preparada para transformar contato em tratamento fechado.</p></div><div><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Seu nome como referência</b><p>A cidade passa a lembrar de você quando pensa na sua especialidade.</p></div></div>
+    <div class="c-cta"><a class="c-btn" href="#cta">Quero meu diagnóstico gratuito</a></div>
   </div>
 </section>
 
-<section class="section bg-deep" id="diagnostico">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Os 6 pilares da Máquina Agenda Qualificada</h2>
-      <div class="rule"></div>
-      <p class="muted" style="margin-top:14px;">Não é só anúncio. É um sistema completo — da captação do paciente novo até o comercial fechando o tratamento, sem deixar oportunidade esfriar no meio do caminho.</p>
-    </div>
+<section class="c-sec c-soft" id="diagnostico">
+  <div class="c-wrap c-narrow">
+    <h2 class="c-h2">Conheça a <span>Máquina</span></h2>
+    <p class="c-lead">Não é só anúncio. São 6 pilares que funcionam juntos, da captação até o comercial fechando o tratamento.</p>
+    <div class="c-time"><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><div><div class="num">Pilar 01</div><h3>Captação de Pacientes</h3><p>Anúncios estruturados para atrair todos os dias o perfil certo de paciente particular, sem depender só de indicação.</p></div></div><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><div><div class="num">Pilar 02</div><h3>Recuperação de Base Inteligente</h3><p>Quem já passou pela clínica, pediu orçamento ou sumiu no meio do caminho volta a ser chamado e vira agenda de novo.</p></div></div><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><div class="num">Pilar 03</div><h3>Reaquecimento de Oportunidades</h3><p>Um fluxo automático chama de novo quem esfriou antes de marcar. Ninguém some sem uma segunda tentativa.</p></div></div><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/></svg></div><div><div class="num">Pilar 04</div><h3>Treinamento de Vendas</h3><p>Recepção e time comercial preparados para transformar contato em paciente fechado, com técnica e sem improviso.</p></div></div><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></div><div><div class="num">Pilar 05</div><h3>CRM Inteligente</h3><p>Cada oportunidade organizada e priorizada no MetaLead, com follow-up automático. Nada fica esquecido.</p></div></div><div class="t"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div><div><div class="num">Pilar 06</div><h3>IA Integrada</h3><p>A IA responde o paciente, analisa as oportunidades, sugere ações e mantém todos os pilares funcionando juntos.</p></div></div></div>
+    <div class="c-cta"><a class="c-btn" href="#cta">Quero meu diagnóstico gratuito</a></div>
+  </div>
+</section>
 
-    <div class="image-block full-bleed contained method-ciclo glow reveal">
-      <img src="images/ciclo-maquina-agenda-qualificada.jpg" width="1400" height="1083" loading="lazy" decoding="async" alt="Ciclo da Máquina Agenda Qualificada: Captação de Pacientes, Recuperação de Base, Reagendamento de Oportunidades, IA Inteligente Integrada, Treinamento de Vendas e CRM Inteligente">
-    </div>
-
-    <div class="image-block full-bleed contained method-cards reveal">
-      <img src="images/seis-pilares-metodo.jpg" width="1600" height="756" loading="lazy" decoding="async" alt="Os 6 pilares detalhados: Captação de Pacientes, Recuperação de Base Inteligente, Máquina de Reaquecimento de Oportunidades, Treinamento de Vendas, CRM Inteligente e IA Inteligente Integrada">
-    </div>
+<section class="c-sec c-dark">
+  <div class="c-wrap">
     <div class="ml-block reveal" id="metalead">
       <div class="ml-top">
         <div>
@@ -474,20 +547,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <figcaption><span class="ml-hint">Arraste para o lado para ver a tela inteira →<br></span>Tela real do MetaLead · dados de demonstração</figcaption>
       </figure>
     </div>
-    <div class="section-cta reveal"><a class="btn btn-primary btn-pulse" href="#cta">Quero conhecer a metodologia</a></div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Resultados reais</span>
-      <h2>Os resultados reais. Com nome, número e tempo.</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="image-block full-bleed fade glow sheen reveal">
-      <img src="images/resultados-clinicas.jpg" width="1800" height="519" loading="lazy" decoding="async" alt="Resultados reais: Dr. Roberto Menezes de R$65 mil pra R$250 mil em 3 meses, Dr. Guilherme Nannetti acima de R$100 mil por mês, Dra. Júlia Blazzi R$25 mil por dia, Instituto Rafael Totti de zero a dezenas de milhares de reais">
-    </div>
+<section class="c-sec c-light">
+  <div class="c-wrap">
+    <h2 class="c-h2">Resultados de <span>clínicas reais</span></h2>
+    <p class="c-lead">Com nome, número e tempo.</p>
+    <div class="c-res"><div><div class="who">Dr. Roberto Menezes</div><div class="big">R$ 65 mil → R$ 250 mil</div><div class="tag">por mês, em 3 meses</div><p>Posicionamento, processo comercial e anúncios com estratégia para o perfil de paciente da clínica.</p></div><div><div class="who">Dr. Guilherme Nannetti</div><div class="big">+R$ 100 mil/mês</div><div class="tag">com paciente particular</div><p>Atendia plantões longos no SUS. Em 6 meses saiu dos plantões e passou a faturar acima de R$ 100 mil por mês.</p></div><div><div class="who">Dra. Júlia Blazzi · Dermatologista</div><div class="big">R$ 25 mil/dia</div><div class="tag">em procedimentos</div><p>Vendia poucos procedimentos por mês. Hoje vende acima de R$ 25 mil por dia com a metodologia.</p></div><div><div class="who">Instituto Rafael Totti</div><div class="big">Dezenas de milhares</div><div class="tag">em 3 meses de clínica aberta</div><p>Faturamento de dezenas de milhares de reais desde o início, com conversão todos os dias.</p></div></div>
   </div>
 </section>
 
@@ -533,26 +600,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Onde você está agora</span>
-      <h2>Eu sei exatamente onde você está agora.</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="image-block full-bleed fade glow sheen reveal">
-      <img src="images/onde-voce-esta.jpg" width="1600" height="775" loading="lazy" decoding="async" alt="Se você é dentista: investiu pesado na clínica mas atende pouco. Se você é médico com agenda cheia de plano: atende muito mas não sobra nada. Se você já tentou marketing: contratou agência, gastou com anúncio, mas não viu resultado.">
-    </div>
-    <div class="reversao reveal">Funciona. Só que nunca foi feito do jeito <span>certo</span>.</div>
+<section class="c-sec c-soft">
+  <div class="c-wrap">
+    <h2 class="c-h2">Eu sei exatamente <span>onde você está</span></h2>
+    <div class="c-onde"><div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.5 6s1.6-3.5 2.2-5.5c.3-1 .8-1.5 2.3-1.5s2 .5 2.3 1.5c.6 2 .7 5.5 2.2 5.5s2.1-3.4 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></div><div class="k">Se você é dentista</div><h3>Investiu pesado na clínica, mas atende pouco.</h3><p>Equipamento de ponta e espaço impecável, mas o paciente novo chega quase só por indicação. E, quando aparece, ninguém sabe apresentar valor e fechar os tratamentos maiores.</p></div><div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/></svg></div><div class="k">Se você é médico com agenda cheia de plano</div><h3>Atende muito, mas não sobra nada.</h3><p>O plano paga pouco, a agenda está lotada, você está exausto, e o faturamento não reflete o quanto você trabalha.</p></div><div><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></div><div class="k">Se você já tentou marketing</div><h3>Gastou com anúncio e não viu resultado.</h3><p>O contato chegou e ninguém atendeu rápido, ou mandaram preço logo de cara. E ficou a impressão de que marketing não funciona para você.</p></div></div>
+    <p class="c-rev">Marketing funciona. Só nunca foi feito do jeito <span>certo</span> para a sua clínica.</p>
+    <div class="c-cta"><a class="c-btn" href="#cta">Quero meu diagnóstico gratuito</a></div>
   </div>
 </section>
 
-<section class="section bg-deep" id="sobre">
-  <div class="wrap">
-    <h2 class="sr-only">Prazer, sou Eder Santos — por que eu larguei tudo pra trabalhar só com médico e dentista</h2>
-    <div class="image-block full-bleed fade glow sheen reveal">
-      <img src="images/eder-santos-historia.jpg" width="1600" height="749" loading="lazy" decoding="async" alt="Eder Santos. 2022: tinha uma agência que faturava bem, mas fazia mais do mesmo. 2023: desfez a sociedade e recomeçou do zero. Entendeu o mercado de saúde por dentro. Hoje: criou a Máquina Agenda Qualificada, metodologia 100% focada em clínicas médicas e odontológicas.">
+<section class="c-sec c-about" id="sobre">
+  <div class="c-wrap c-about-grid">
+    <div>
+      <div class="c-name">Eder Santos</div>
+      <p>Fundador da <b>Ampla Marketing Digital</b> e criador da <b>Máquina Agenda Qualificada</b> e do <b>MetaLead</b>.</p>
+      <p>Em 2023 desfiz a sociedade da agência que tinha, recomecei do zero e decidi trabalhar só com médicos e dentistas. Vivi a rotina dentro de clínicas, conversei com secretárias, médicos e dentistas e vi de perto o que trava o crescimento.</p>
+      <p>Hoje são <b>mais de 300 clínicas</b> que passaram pelo diagnóstico e <b>mais de 100 atendidas</b> pelo Brasil, com um método construído em cima das dores reais de quem está na linha de frente.</p>
     </div>
+    <div class="c-about-img"><img src="images/eder-santos-mobile.jpg" width="480" height="749" loading="lazy" alt="Eder Santos"></div>
   </div>
 </section>
 
