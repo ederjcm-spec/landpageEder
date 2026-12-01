@@ -470,6 +470,15 @@ footer .eco-links a:hover{color:var(--accent);}
   .c-about-grid>div:first-child{padding-bottom:20px;}
   .c-about-img img{max-width:320px;}
 }
+
+/* formulário maior e sem zoom no iPhone (01/12/2026) */
+.form-card h3{font-size:1.3rem;}
+.field{margin-bottom:18px;}
+.field label{font-size:1rem;color:#D5DADF;margin-bottom:8px;font-weight:500;}
+.field input,.field select{font-size:17px;padding:16px;border-radius:12px;min-height:56px;}
+.form-card .btn{font-size:1.1rem;padding:19px 24px;}
+.lead-modal__intro{font-size:1rem;}
+@media(max-width:480px){.lead-modal{padding:10px;}.lead-modal__box{max-height:calc(100dvh - 20px);}}
 </style>
 </head>
 <body>
@@ -629,7 +638,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="reveal">
       <span class="eyebrow">Chegou até aqui? É hora da gente conversar.</span>
       <h2>Quero meu <span>diagnóstico gratuito</span> com o Eder Santos</h2>
-      <p class="muted">Médico e dentista com potencial faturando abaixo do que merece é o que mais me incomoda nesse mercado. Preenche o formulário ao lado que eu te chamo no WhatsApp pra marcar seu diagnóstico.</p>
+      <p class="muted">Médico e dentista com potencial faturando abaixo do que merece é o que mais me incomoda nesse mercado. Preenche o formulário que eu te chamo no WhatsApp pra marcar seu diagnóstico.</p>
     </div>
     <div class="form-card reveal">
       <h3>Preencha as informações</h3>
@@ -785,7 +794,9 @@ function animateCount(el){
   intro.textContent = 'Preencha rapidinho e já te levamos para o WhatsApp.';
   var ultimoFoco = null;
 
-  function abrir(){
+  function abrir(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var doBotao = e && e.currentTarget && e.currentTarget !== btn;
     ultimoFoco = document.activeElement;
     card.parentNode.insertBefore(casa, card);
     slot.appendChild(card);
@@ -795,7 +806,8 @@ function animateCount(el){
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function(){ var n = document.getElementById('nome'); if (n) n.focus({preventScroll:true}); }, 60);
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event:'whatsapp_float_click'}); if (window.fbq) fbq('track', 'Contact');
+    if (doBotao) window.dataLayer.push({event:'cta_click'});
+    else { window.dataLayer.push({event:'whatsapp_float_click'}); if (window.fbq) fbq('track', 'Contact'); }
   }
   function fechar(){
     if (modal.hidden) return;
@@ -807,6 +819,8 @@ function animateCount(el){
     if (ultimoFoco) ultimoFoco.focus({preventScroll:true});
   }
   btn.addEventListener('click', abrir);
+  // botões "Quero meu diagnóstico" abrem o formulário na hora, sem rolar a página
+  document.querySelectorAll('.c-btn').forEach(function(b){ b.addEventListener('click', abrir); });
   modal.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) fechar(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fechar(); });
   window.addEventListener('pageshow', function(e){ if (e.persisted) fechar(); });
