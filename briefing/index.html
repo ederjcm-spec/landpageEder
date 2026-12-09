@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing da clínica · Máquina Agenda Qualificada</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Briefing de início para clientes da Máquina Agenda Qualificada.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#050c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050c0e;--surface:#0e1a1c;--surface2:#122225;--line:#1d2f32;--fg:#fff;--muted:#9CA2AF;--accent:#6DF5E3;--warn:#FFB84D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(5,12,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:700 15px Poppins;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.prog{flex:1;max-width:260px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.hero{padding:52px 0 28px}
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+h1{font:800 clamp(30px,5vw,44px)/1.12 Poppins;margin:18px 0 16px;letter-spacing:-.01em}
+.lead{color:#cfd5da;font-size:17px;max-width:640px}
+.info{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.info span{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:#cfd5da}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:22px 0}
+.block h2{font:700 21px/1.25 Poppins;display:flex;gap:12px;align-items:baseline}
+.block h2 small{font:700 13px Poppins;color:var(--accent);letter-spacing:.08em}
+.block .why{color:var(--muted);font-size:14.5px;margin:6px 0 4px}
+.q{margin-top:22px}
+.q>label,.q>.lbl{display:block;font-weight:600;font-size:15.5px;margin-bottom:8px}
+.q .hint{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.req{color:var(--accent)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:#fff;font:400 16px Inter;padding:13px 14px;outline:none;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14.5px;cursor:pointer;user-select:none;transition:.15s}
+.opts input{accent-color:var(--accent)}
+.opts label:has(input:checked){border-color:var(--accent);background:rgba(109,245,227,.08)}
+.other{margin-top:8px;display:none}
+.other.show{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#cfd5da;margin-top:8px}
+.consent input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.err{border-color:#ff6b6b!important}
+.send{margin:30px 0 70px;text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#04201c;font:700 17px Poppins;padding:16px 34px;border-radius:14px;border:0;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.send p{color:var(--muted);font-size:14px;margin-top:12px}
+.msg{margin-top:14px;font-size:15px}
+.msg.bad{color:#ff8b8b}
+.saved{position:fixed;right:16px;bottom:16px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:13px;padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.saved.on{opacity:1}
+.done{display:none;text-align:center;padding:90px 0 120px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:rgba(109,245,227,.12);color:var(--accent);display:grid;place-items:center;font:800 30px Poppins;margin:0 auto 22px}
+.done h2{font:800 32px/1.2 Poppins;margin-bottom:14px}
+.done p{color:#cfd5da;max-width:520px;margin:0 auto 10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0;text-align:center}
+@media(max-width:560px){.block{padding:22px 16px}.prog span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Máquina <span>Agenda Qualificada</span></a>
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><span id="barTxt">0%</span></div>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="hero">
+    <span class="tag">Briefing de início</span>
+    <h1>Vamos conhecer a sua clínica antes de ligar a Máquina.</h1>
+    <p class="lead">Estas respostas orientam as campanhas, os públicos, os roteiros dos vídeos, a configuração da IA de atendimento e o treinamento da sua equipe. Quanto mais detalhe, mais certeiro fica o plano que apresentamos no kickoff.</p>
+    <div class="info"><span>⏱ 15 a 20 minutos</span><span>💾 Salva sozinho neste aparelho</span><span>🔒 Uso interno da Ampla</span></div>
+  </section>
+
+  <form id="briefing" novalidate>
+    <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site_hp" tabindex="-1" autocomplete="off"></label></div>
+    <div id="blocks"></div>
+
+    <section class="block">
+      <h2><small>✓</small>Para fechar</h2>
+      <div class="q">
+        <label class="consent"><input type="checkbox" name="consentimento" value="sim" required>
+        <span>Autorizo a Ampla Marketing Digital a usar estas informações para planejar e executar o trabalho da minha clínica, conforme a LGPD. Os dados não são compartilhados com terceiros. <span class="req">*</span></span></label>
+      </div>
+    </section>
+
+    <div class="send">
+      <button class="btn" type="submit" id="btnSend">Enviar briefing</button>
+      <p>As respostas vão direto para o planejamento do seu kickoff.</p>
+      <div class="msg" id="msg"></div>
+    </div>
+  </form>
+</main>
+
+<section class="done wrap" id="done">
+  <div class="ok">✓</div>
+  <h2>Briefing recebido.</h2>
+  <p>Obrigado pelo tempo dedicado. Nossa equipe vai estudar cada resposta e chegar ao kickoff com o plano da sua clínica pronto para validar com você.</p>
+  <p>Se quiser complementar alguma informação, é só mandar no nosso grupo do WhatsApp.</p>
+</section>
+
+<footer><div class="wrap">Ampla Marketing Digital · Máquina Agenda Qualificada · Eder Santos</div></footer>
+<div class="saved" id="saved">Rascunho salvo</div>
+
+<script>
+/* ===== Perguntas do briefing =====
+   t: text | email | tel | url | area | radio | check | select
+   o: opções · r: obrigatória · h: dica · other: abre campo "Outro"  */
+const BLOCOS = [
+ {id:'ident', titulo:'Quem é você e qual é a sua clínica', por:'Para personalizar cada etapa e falar com a pessoa certa.', q:[
+  {n:'nome', l:'Seu nome completo', t:'text', r:1},
+  {n:'clinica', l:'Nome da clínica ou consultório', t:'text', r:1},
+  {n:'area', l:'Você é', t:'radio', o:['Dentista','Médico(a)','Outro profissional de saúde'], r:1},
+  {n:'especialidade', l:'Especialidade principal', t:'text', r:1, h:'Ex.: implantodontia, ortodontia, dermatologia, cirurgia plástica.'},
+  {n:'registro', l:'Número do CRO ou CRM', t:'text', h:'Aparece nos anúncios e na página, como pedem as regras do CFO/CFM.'},
+  {n:'whatsapp', l:'Seu WhatsApp', t:'tel', r:1},
+  {n:'email', l:'Seu e-mail', t:'email', r:1},
+  {n:'cidade', l:'Cidade e estado da clínica', t:'text', r:1},
+  {n:'endereco', l:'Endereço completo', t:'text'},
+  {n:'instagram', l:'Instagram da clínica e/ou o seu', t:'text', h:'Pode colocar mais de um.'},
+  {n:'site', l:'Site da clínica (se tiver)', t:'text'},
+  {n:'tempo_clinica', l:'Há quanto tempo a clínica existe?', t:'radio', o:['Menos de 1 ano','1 a 3 anos','3 a 10 anos','Mais de 10 anos']},
+ ]},
+ {id:'estrutura', titulo:'Estrutura e capacidade', por:'Para não trazer mais pacientes do que a clínica consegue atender, nem menos do que ela comporta.', q:[
+  {n:'salas', l:'Quantas cadeiras, salas ou consultórios em atendimento?', t:'text'},
+  {n:'profissionais', l:'Quantos profissionais atendem e quais especialidades?', t:'area'},
+  {n:'horarios', l:'Dias e horários de atendimento', t:'text', h:'Ex.: seg a sex 8h–19h, sábado 8h–12h.'},
+  {n:'capacidade', l:'Quantas avaliações ou consultas novas por semana a agenda comporta hoje?', t:'text'},
+  {n:'convenio', l:'A clínica atende convênio?', t:'radio', o:['Só particular','Particular e convênio','Maioria convênio, quero migrar para particular']},
+  {n:'perc_particular', l:'Quanto do faturamento vem de particular hoje (aproximado)?', t:'text', h:'Ex.: 70%.'},
+ ]},
+ {id:'oferta', titulo:'Procedimentos e oferta', por:'É o que vamos anunciar. Quanto mais claro, melhor o filtro de público.', q:[
+  {n:'foco', l:'Quais procedimentos ou tratamentos você quer vender mais? Em ordem de prioridade.', t:'area', r:1, h:'Ex.: 1) implantes 2) lentes de contato 3) clareamento.'},
+  {n:'tickets', l:'Valor médio (ticket) de cada um desses procedimentos', t:'area', h:'Pode ser faixa. Ex.: implante unitário R$ 3.500 a 5.000. Não aparece nos anúncios.'},
+  {n:'porta_entrada', l:'Como o paciente novo começa na clínica?', t:'radio', o:['Avaliação gratuita','Avaliação ou consulta paga','Depende do procedimento'], other:1},
+  {n:'valor_consulta', l:'Se a primeira consulta/avaliação é paga, qual o valor?', t:'text'},
+  {n:'pagamento', l:'Formas de pagamento e parcelamento', t:'text', h:'Ex.: até 12x no cartão, boleto, financiamento próprio.'},
+  {n:'diferenciais', l:'Por que um paciente deveria escolher você e não a clínica ao lado?', t:'area', r:1, h:'Formação, tecnologia, técnica, experiência, estrutura, atendimento.'},
+  {n:'tecnologias', l:'Equipamentos, tecnologias ou técnicas que você usa e poucos na cidade têm', t:'area'},
+ ]},
+ {id:'paciente', titulo:'Paciente ideal', por:'Define para quem os anúncios aparecem e quem eles afastam.', q:[
+  {n:'genero', l:'Gênero predominante dos pacientes que você quer atrair', t:'radio', o:['Mais mulheres','Mais homens','Os dois']},
+  {n:'idades', l:'Faixas de idade (pode marcar mais de uma)', t:'check', o:['18–24','25–34','35–44','45–54','55–64','65+']},
+  {n:'perfil', l:'Descreva o paciente ideal', t:'area', r:1, h:'Profissão, momento de vida, poder de compra, o que valoriza.'},
+  {n:'regiao', l:'Até onde os anúncios podem ir?', t:'area', h:'Bairros, cidades vizinhas, raio em km. Diga também onde NÃO quer anunciar.'},
+  {n:'nao_quer', l:'Que tipo de paciente você não quer atender?', t:'area', h:'Ex.: quem só procura preço, determinado procedimento que não faz.'},
+  {n:'origem', l:'De onde vêm os pacientes novos hoje?', t:'check', o:['Indicação','Instagram orgânico','Anúncios','Google','Convênio','Passagem na frente da clínica'], other:1},
+ ]},
+ {id:'dores', titulo:'O que se passa na cabeça do paciente', por:'Vira gancho de vídeo, texto de anúncio e roteiro da IA de atendimento.', q:[
+  {n:'motivo', l:'O que faz o paciente procurar esse tratamento? O que ele quer resolver ou conquistar?', t:'area', r:1},
+  {n:'medos', l:'Quais medos, dúvidas e objeções você mais ouve antes do paciente fechar?', t:'area', r:1, h:'Ex.: "vai doer?", "está caro", "vou pensar", "preciso falar com meu marido".'},
+  {n:'perguntas', l:'Quais perguntas chegam com mais frequência no WhatsApp?', t:'area'},
+  {n:'transformacao', l:'O que muda na vida do paciente depois do tratamento?', t:'area'},
+  {n:'elogios', l:'O que os pacientes mais elogiam em você e na clínica?', t:'area'},
+ ]},
+ {id:'atendimento', titulo:'Atendimento e agenda', por:'A maioria dos pacientes se perde depois do clique. Aqui entendemos onde está o vazamento.', q:[
+  {n:'quem_responde', l:'Quem responde o WhatsApp da clínica hoje?', t:'radio', o:['Secretária/recepção','Eu mesmo(a)','Equipe comercial','Ninguém fixo'], other:1},
+  {n:'whatsapp_clinica', l:'Número do WhatsApp que recebe os pacientes', t:'tel'},
+  {n:'tempo_resposta', l:'Em quanto tempo uma mensagem costuma ser respondida?', t:'radio', o:['Na hora','Até 1 hora','No mesmo dia','No dia seguinte ou mais']},
+  {n:'fora_horario', l:'Mensagens à noite e no fim de semana são respondidas?', t:'radio', o:['Sim','Às vezes','Não']},
+  {n:'sistema', l:'Qual sistema de agenda ou prontuário vocês usam?', t:'text', h:'Ex.: Clinicorp, Simples Dental, iClinic, Feegow, agenda de papel.'},
+  {n:'confirmacao', l:'Vocês confirmam as consultas com o paciente antes?', t:'radio', o:['Sim, sempre','Às vezes','Não']},
+  {n:'faltas', l:'De cada 10 pacientes que agendam, quantos faltam (aproximado)?', t:'text'},
+  {n:'quem_orcamento', l:'Quem apresenta o orçamento ao paciente?', t:'radio', o:['Eu','Secretária/recepção','Responsável comercial'], other:1},
+  {n:'fechamento', l:'De cada 10 orçamentos apresentados, quantos fecham (aproximado)?', t:'text'},
+  {n:'followup', l:'Quem não fecha na hora recebe algum retorno depois?', t:'radio', o:['Sim, temos rotina','De vez em quando','Não']},
+  {n:'base', l:'Quantos pacientes antigos ou contatos que não fecharam existem na base (aproximado)?', t:'text', h:'Serve para a campanha de recuperação de base.'},
+  {n:'equipe_treino', l:'Quem da equipe deve participar dos treinamentos?', t:'area', h:'Nome e função.'},
+ ]},
+ {id:'historico', titulo:'Marketing até aqui', por:'Para não repetir o que já não funcionou e aproveitar o que já existe.', q:[
+  {n:'ja_anunciou', l:'Já investiu em anúncios pagos?', t:'radio', o:['Nunca','Já, por conta própria','Já, com agência ou gestor','Estou investindo agora']},
+  {n:'investimento_antes', l:'Quanto investia por mês em mídia e qual foi o resultado?', t:'area'},
+  {n:'agencia_antes', l:'Se trabalhou com agência ou gestor, o que funcionou e o que não funcionou?', t:'area'},
+  {n:'contas', l:'O que a clínica já tem? (pode marcar mais de um)', t:'check', o:['Página no Facebook','Instagram profissional','Gerenciador de Negócios (Meta)','Conta de anúncios','Pixel instalado','Perfil no Google (Maps)','Google Ads','Site']},
+  {n:'metricas', l:'Tem relatórios ou números de campanhas anteriores que possa compartilhar?', t:'radio', o:['Sim','Não']},
+  {n:'concorrentes', l:'Quem são os principais concorrentes na sua cidade?', t:'area', h:'Nome ou Instagram.'},
+  {n:'referencias', l:'Algum profissional ou clínica (de qualquer lugar) cujo marketing você admira?', t:'area'},
+ ]},
+ {id:'numeros', titulo:'Números e metas', por:'Para definir verba, metas realistas e o que vamos medir mês a mês. Fica só entre nós.', q:[
+  {n:'faturamento', l:'Faturamento médio mensal da clínica hoje', t:'select', o:['Até R$ 30 mil','R$ 30 a 60 mil','R$ 60 a 100 mil','R$ 100 a 200 mil','R$ 200 a 500 mil','Acima de R$ 500 mil','Prefiro não informar'], r:1},
+  {n:'pacientes_mes', l:'Quantos pacientes novos por mês a clínica recebe hoje?', t:'text'},
+  {n:'meta', l:'Onde você quer chegar em 6 meses?', t:'area', r:1, h:'Faturamento, número de pacientes novos, procedimento específico.'},
+  {n:'verba', l:'Quanto pode investir por mês em mídia (anúncios), fora o valor da Ampla?', t:'select', o:['Até R$ 1.500','R$ 1.500 a 3.000','R$ 3.000 a 5.000','R$ 5.000 a 10.000','Acima de R$ 10.000','Quero orientação'], r:1},
+  {n:'cac', l:'Pelo ticket do seu tratamento principal, quanto aceitaria investir para conquistar um paciente novo?', t:'text', h:'Ex.: R$ 300 por paciente fechado.'},
+ ]},
+ {id:'criativos', titulo:'Vídeos e criativos', por:'Os anúncios da Máquina são feitos com você aparecendo. Aqui organizamos as gravações.', q:[
+  {n:'grava', l:'Quem vai gravar os vídeos?', t:'radio', o:['Eu mesmo(a), com o celular','Alguém da equipe','Um videomaker','Preciso de indicação']},
+  {n:'aparece', l:'Você topa aparecer falando para a câmera?', t:'radio', o:['Sim, tranquilo','Sim, mas preciso de roteiro e ajuda','Prefiro que outra pessoa apareça'], r:1},
+  {n:'cenarios', l:'Cenários disponíveis para gravar', t:'check', o:['Consultório','Recepção','Fachada','Sala de procedimento','Área externa']},
+  {n:'antes_depois', l:'Você tem fotos ou vídeos de resultados com autorização dos pacientes?', t:'radio', o:['Sim, com autorização assinada','Tenho, mas sem autorização','Não tenho'], h:'Só usamos com autorização do paciente e respeitando as regras do CFO/CFM.'},
+  {n:'depoimentos', l:'Tem pacientes que topariam gravar um depoimento?', t:'radio', o:['Sim','Talvez','Não']},
+  {n:'tom_nao', l:'Algum tom ou estilo que você NÃO quer nos seus anúncios?', t:'area', h:'Ex.: nada de dancinha, nada de promoção, nada muito agressivo.'},
+  {n:'identidade', l:'A clínica tem logo, cores e fontes definidas? Onde encontramos?', t:'area', h:'Link do Drive, manual de marca, ou "não tenho".'},
+ ]},
+ {id:'kickoff', titulo:'Kickoff e acessos', por:'Para marcar a reunião de início e já chegar com tudo liberado.', q:[
+  {n:'kickoff_quando', l:'Melhores dias e horários para a reunião de kickoff (1 hora)', t:'text', r:1},
+  {n:'kickoff_quem', l:'Quem participa do kickoff além de você?', t:'area', h:'Sugerimos incluir quem atende o WhatsApp.'},
+  {n:'acessos', l:'Quem pode nos dar acesso ao Instagram, ao Gerenciador de Negócios e ao Google?', t:'text', h:'Nome e WhatsApp. Não mande senhas aqui: liberamos os acessos juntos no kickoff.'},
+  {n:'observacoes', l:'Algo mais que devemos saber antes de começar?', t:'area'},
+ ]},
+];
+
+const $ = s => document.querySelector(s);
+const KEY = 'briefing-maquina-v1';
+const ENDPOINT = 'https://painel.maquinaagendaqualificada.com.br/api/briefing_receber.php';
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+  let h='';
+  BLOCOS.forEach((b,i)=>{
+    h+=`<section class="block" id="b-${b.id}"><h2><small>${String(i+1).padStart(2,'0')}</small>${esc(b.titulo)}</h2><p class="why">${esc(b.por)}</p>`;
+    b.q.forEach(q=>{
+      const rq=q.r?' <span class="req">*</span>':'', hint=q.h?`<span class="hint">${esc(q.h)}</span>`:'';
+      if(q.t==='radio'||q.t==='check'){
+        const tp=q.t==='radio'?'radio':'checkbox';
+        h+=`<div class="q" data-n="${q.n}" data-t="${q.t}"${q.r?' data-r="1"':''}><span class="lbl">${esc(q.l)}${rq}${hint}</span><div class="opts">`;
+        q.o.forEach(o=>h+=`<label><input type="${tp}" name="${q.n}" value="${esc(o)}"> ${esc(o)}</label>`);
+        if(q.other) h+=`<label><input type="${tp}" name="${q.n}" value="Outro"> Outro</label>`;
+        h+=`</div>${q.other?`<input type="text" class="other" name="${q.n}_outro" placeholder="Qual?">`:''}</div>`;
+      } else if(q.t==='select'){
+        h+=`<div class="q" data-n="${q.n}"${q.r?' data-r="1"':''}><label for="f-${q.n}">${esc(q.l)}${rq}${hint}</label><select id="f-${q.n}" name="${q.n}"><option value="">Selecione</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
+      } else {
+        const tag=q.t==='area'?`<textarea id="f-${q.n}" name="${q.n}"></textarea>`:`<input id="f-${q.n}" name="${q.n}" type="${q.t}"${q.t==='tel'?' inputmode="tel" autocomplete="tel"':''}${q.n==='email'?' autocomplete="email"':''}${q.n==='nome'?' autocomplete="name"':''}>`;
+        h+=`<div class="q" data-n="${q.n}"${q.r?' data-r="1"':''}><label for="f-${q.n}">${esc(q.l)}${rq}${hint}</label>${tag}</div>`;
+      }
+    });
+    h+='</section>';
+  });
+  $('#blocks').innerHTML=h;
+}
+render();
+const form=$('#briefing');
+
+function coletar(){
+  const d={};
+  BLOCOS.forEach(b=>b.q.forEach(q=>{
+    if(q.t==='check'){d[q.n]=[...form.querySelectorAll(`[name="${q.n}"]:checked`)].map(x=>x.value)}
+    else if(q.t==='radio'){const x=form.querySelector(`[name="${q.n}"]:checked`);d[q.n]=x?x.value:''}
+    else d[q.n]=(form.elements[q.n].value||'').trim();
+    if(q.other){d[q.n+'_outro']=(form.elements[q.n+'_outro'].value||'').trim()}
+  }));
+  return d;
+}
+function preenchido(v){return Array.isArray(v)?v.length>0:!!v}
+function atualizarOutros(){form.querySelectorAll('.other').forEach(o=>{const n=o.name.replace(/_outro$/,'');o.classList.toggle('show',!!form.querySelector(`[name="${n}"][value="Outro"]:checked`))})}
+function progresso(){
+  const d=coletar();let tot=0,ok=0;
+  BLOCOS.forEach(b=>b.q.forEach(q=>{tot++;if(preenchido(d[q.n]))ok++}));
+  const p=Math.round(ok/tot*100);$('#barFill').style.width=p+'%';$('#barTxt').textContent=p+'%';
+}
+let tSave;
+function salvar(){clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(coletar()));const s=$('#saved');s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1200)}catch(e){}},500)}
+function restaurar(){
+  let d;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!d)return;
+  Object.entries(d).forEach(([n,v])=>{
+    const els=form.querySelectorAll(`[name="${n}"]`);if(!els.length)return;
+    if(els[0].type==='checkbox'||els[0].type==='radio'){els.forEach(e=>e.checked=Array.isArray(v)?v.includes(e.value):e.value===v)}
+    else els[0].value=v||'';
+  });
+}
+restaurar();atualizarOutros();progresso();
+form.addEventListener('input',()=>{atualizarOutros();progresso();salvar()});
+form.addEventListener('change',()=>{atualizarOutros();progresso();salvar()});
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=coletar(),msg=$('#msg');msg.className='msg';msg.textContent='';
+  form.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+  let primeiro=null;
+  BLOCOS.forEach(b=>b.q.forEach(q=>{
+    if(!q.r)return;
+    let bad=!preenchido(d[q.n]);
+    if(q.n==='email'&&d.email&&!/^\S+@\S+\.\S+$/.test(d.email))bad=true;
+    if(q.n==='whatsapp'&&d.whatsapp.replace(/\D/g,'').length<10)bad=true;
+    if(bad){const box=form.querySelector(`.q[data-n="${q.n}"]`);const f=box.querySelector('input:not([type=radio]):not([type=checkbox]),textarea,select')||box.querySelector('.opts');f.classList.add('err');primeiro=primeiro||box}
+  }));
+  const cons=form.elements.consentimento;
+  if(!cons.checked){cons.closest('.q').classList.add('err');primeiro=primeiro||cons.closest('.q')}
+  if(primeiro){msg.className='msg bad';msg.textContent='Faltam algumas respostas obrigatórias (marcadas em vermelho).';primeiro.scrollIntoView({behavior:'smooth',block:'center'});return}
+
+  const btn=$('#btnSend');btn.disabled=true;btn.textContent='Enviando…';
+  const perguntas={};BLOCOS.forEach(b=>b.q.forEach(q=>perguntas[q.n]=[b.titulo,q.l]));
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({respostas:d,perguntas,consentimento:'sim',site_hp:form.elements.site_hp.value,pagina:location.href})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.erro||r.status);
+    try{localStorage.removeItem(KEY)}catch(e){}
+    $('#main').style.display='none';$('#done').style.display='block';window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled=false;btn.textContent='Enviar briefing';msg.className='msg bad';
+    msg.textContent='Não foi possível enviar agora. Suas respostas continuam salvas neste aparelho; tente de novo em instantes ou chame a gente no WhatsApp.';
+  }
+});
+</script>
+</body>
+</html>
