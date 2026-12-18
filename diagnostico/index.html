@@ -36,6 +36,8 @@
     // Pixel (conjunto de dados) do Meta que está na LP. A própria página dispara PageView, Lead,
     // LeadQualificado, Schedule e Contact, com o lead_id como eventID. Em modo de teste o pixel não carrega.
     pixelMeta: '262196692436648',
+    // Cópia dos leads para a aba Tráfego do painel (painel.maquinaagendaqualificada.com.br). Vazio = não copia.
+    painelUrl: 'https://painel.maquinaagendaqualificada.com.br/api/trafego_receber.php',
     // GTM da LP: GTM-KLPS5LG. Para controlar tudo pelo GTM, coloque o ID aqui, crie as tags de
     // Lead, LeadQualificado, Schedule e Contact nele e deixe pixelMeta vazio, para não contar em dobro.
     gtm: '',
@@ -604,8 +606,20 @@
     return dados;
   }
 
+  // Cópia para a aba Tráfego do painel da Ampla. Envio à parte, que a página não espera:
+  // se o painel falhar, nada muda no formulário, no Calendly, no pixel nem na planilha.
+  function copiarParaPainel(dados) {
+    try {
+      if (!C.painelUrl || !navigator.sendBeacon) return;
+      var corpo = new URLSearchParams();
+      corpo.set('p', btoa(unescape(encodeURIComponent(JSON.stringify(dados)))));
+      navigator.sendBeacon(C.painelUrl, corpo);
+    } catch (e) {}
+  }
+
   function enviar(dados) {
     if (TESTE) { console.info('[' + MARCA + '] Modo de teste. Seria enviado:', dados); return Promise.resolve(); }
+    copiarParaPainel(dados);
     var envio = fetch(C.scriptUrl, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(dados) });
     return Promise.race([envio, new Promise(function (ok) { setTimeout(ok, 4000); })]);
   }
